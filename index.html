@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptLogo Studio | AI Logo Concept Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>PromptLogo Studio</h1>
+      <p class="subtitle">AI-Powered Logo Concept Exploration &amp; Single-Dimension Variation Suite</p>
+    </div>
+    <div class="top-actions">
+      <button id="upgradeBtn" class="btn btn-premium">Upgrade to Premium</button>
+      <input type="password" id="hfToken" class="token-input" placeholder="Optional: Hugging Face Token (hf_...)" />
+      <button id="themeToggle" class="btn btn-secondary">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Describe Your Logo</h2>
+
+      <div class="grid-2">
+        <div>
+          <label for="brandName">Startup Name (Displayed Below Icon)</label>
+          <input type="text" id="brandName" value="Kova" placeholder="e.g., Kova, Veloce, Aeris" />
+        </div>
+        <div>
+          <label for="tagline">Tagline (Optional)</label>
+          <input type="text" id="tagline" value="ARTISAN ROASTERS" placeholder="Short tagline" />
+        </div>
+      </div>
+
+      <label for="userPrompt">Logo Description (Write Exactly What You Want Generated)</label>
+      <textarea id="userPrompt" rows="4" placeholder="Describe the symbol, style, geometry, and colors in detail...">A minimalist geometric origami fox head made of sharp triangular facets in burnt orange and deep charcoal</textarea>
+
+      <label for="singleChange">Single-Dimension Change (Vary Only One Aspect at a Time)</label>
+      <input type="text" id="singleChange" placeholder="e.g., Change color to monochrome black, or Thicker outline strokes, or Enclose in a circle" />
+
+      <div class="grid-2">
+        <div>
+          <label for="usageContext">Preview Surface</label>
+          <select id="usageContext">
+            <option value="white">Clean White Background</option>
+            <option value="app">Mobile App Icon Frame</option>
+            <option value="dark">Dark Signboard</option>
+            <option value="kraft">Kraft Packaging</option>
+          </select>
+        </div>
+        <div>
+          <label for="wordmarkPos">Name Placement</label>
+          <select id="wordmarkPos">
+            <option value="below">Name Below Icon</option>
+            <option value="right">Name Right of Icon</option>
+            <option value="none">Icon Only (Favicon / App)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="generateBtn" class="btn btn-primary">Generate From Description</button>
+        <button id="newSeedBtn" class="btn btn-outline">Regenerate New Seed</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>2. Generated Logo &amp; Scalability Test</h2>
+        <span id="statusBadge" class="badge badge-pass">Ready</span>
+      </div>
+
+      <div id="logoStage" class="preview-stage surface-white layout-below">
+        <div class="logo-lockup">
+          <div class="img-frame">
+            <img id="aiLogoImg" alt="Generated Logo" />
+          </div>
+          <div class="brand-text-block">
+            <div id="displayBrand" class="display-brand">Kova</div>
+            <div id="displayTagline" class="display-tagline">ARTISAN ROASTERS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scalability-box">
+        <div>
+          <strong>Real-Size &amp; 1-Color Print Stress Test</strong>
+          <p class="hint">Checks whether your described symbol stays legible at 64px, 24px, and pure black ink.</p>
+        </div>
+        <div class="scale-samples">
+          <div class="scale-item">
+            <img id="scale64Img" class="thumb-64" alt="64px preview" />
+            <span>64px App</span>
+          </div>
+          <div class="scale-item">
+            <img id="scale24Img" class="thumb-24" alt="24px preview" />
+            <span>24px Web</span>
+          </div>
+          <div class="scale-item">
+            <img id="scaleMonoImg" class="thumb-64 mono-filter" alt="1-color preview" />
+            <span>1-Color</span>
+          </div>
+        </div>
+      </div>
+
+      <label for="finalPromptBox">Exact Prompt Sent to Image Generator</label>
+      <textarea id="finalPromptBox" rows="3" readonly></textarea>
+
+      <div class="pin-form">
+        <div class="grid-3-tight">
+          <input type="text" id="noteStrength" placeholder="Strength (e.g., Clear silhouette)" />
+          <input type="text" id="noteWeakness" placeholder="Weakness (e.g., Thin lines blur)" />
+          <input type="text" id="noteNext" placeholder="Next step (e.g., Test bold stroke)" />
+        </div>
+        <button id="pinBtn" class="btn btn-primary full-btn">Pin Concept to 6-Idea Board (0/6)</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="container full-width">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>3. Startup Concept Board (6 Controlled Variations)</h2>
+          <p class="hint">Pin up to 6 prompt iterations to compare strengths, weaknesses, and next steps.</p>
+        </div>
+        <button id="clearBoardBtn" class="btn btn-secondary">Clear Board</button>
+      </div>
+
+      <div id="conceptBoard" class="board-grid">
+        <p class="empty-msg">Write your logo description above, click "Generate From Description", and pin up to 6 ideas here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container full-width">
+    <div class="card">
+      <h2>4. AI Studio Capabilities &amp; Workspace Tools</h2>
+      <div class="grid-3">
+        <div class="check-card">
+          <h3>Brand Projects &amp; Memory</h3>
+          <p class="hint">Save your startup name, tagline, and color preferences across sessions—just like custom AI Workspaces—so every variation stays aligned with your core identity.</p>
+          <button id="savePresetBtn" class="btn btn-secondary full-btn">Save Current Brand Profile</button>
+        </div>
+
+        <div class="check-card">
+          <h3>Multi-Model Engine Routing</h3>
+          <p class="hint">Automatically routes prompts between <strong>FLUX.1-schnell</strong>, <strong>Pollinations Diffusion</strong>, and instant <strong>Semantic SVG Vector</strong> synthesis when free-tier rate limits trigger.</p>
+          <button id="copyPromptBtn" class="btn btn-secondary full-btn">Copy Engineered Prompt</button>
+        </div>
+
+        <div class="check-card">
+          <h3>High-Res Asset &amp; Mockup Export</h3>
+          <p class="hint">Preview your mark across app icons, dark signboards, and kraft packaging, then open or export clean full-resolution assets for your presentation deck.</p>
+          <button id="openImageBtn" class="btn btn-outline full-btn">Open Full-Size Logo Image</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="premiumModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>Upgrade Your Plan</h2>
+          <p class="hint">Unlock unlimited AI generations, priority FLUX queues, and full SVG vector exports.</p>
+        </div>
+        <button id="closeModalBtn" class="modal-close">&times;</button>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <div class="plan-badge">Flexible</div>
+          <h3>Studio Plus — Monthly</h3>
+          <div class="plan-price">&#8377;399 <span>/ month</span></div>
+          <p class="hint">Billed monthly. Cancel anytime.</p>
+          <ul class="plan-features">
+            <li>5x higher daily AI image generations</li>
+            <li>Priority access to FLUX.1-schnell model</li>
+            <li>Unlimited saved Brand Projects &amp; history</li>
+            <li>Transparent PNG &amp; dark-mode mockup exports</li>
+          </ul>
+          <button class="btn btn-outline full-btn select-plan-btn" data-plan="Monthly Plan (₹399/mo)">Choose Monthly</button>
+        </div>
+
+        <div class="plan-card featured-plan">
+          <div class="plan-badge popular">Save 25%</div>
+          <h3>Studio Pro — Yearly</h3>
+          <div class="plan-price">&#8377;3,599 <span>/ year</span></div>
+          <p class="hint">Equivalent to &#8377;299/month billed annually.</p>
+          <ul class="plan-features">
+            <li>Unlimited AI logo generations with zero rate limits</li>
+            <li>Raw scalable SVG &amp; EPS vector downloads</li>
+            <li>Multi-dimension batch concept generator (6 at once)</li>
+            <li>Commercial usage rights &amp; custom font lockups</li>
+          </ul>
+          <button class="btn btn-primary full-btn select-plan-btn" data-plan="Yearly Plan (₹3,599/yr)">Choose Yearly</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
